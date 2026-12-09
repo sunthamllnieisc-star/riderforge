@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#11161b">
+  <title>RiderForge · 深圳调度中心</title>
+  <style>
+    html, body, iframe { width: 100%; height: 100%; margin: 0; border: 0; }
+    body { background: #11161b; }
+    iframe { display: block; }
+  </style>
+</head>
+<body>
+  <iframe id="dashboard" title="RiderForge 深圳全城调度面板" allow="fullscreen" allowfullscreen></iframe>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const role = query.get('role');
+    const desk = role === 'flight' || role === 'delivery';
+    const url = new URL(desk ? '/desk.html' : '/', 'https://riderforge-citywide-flight-overview.berrygenet128.chatgpt.site');
+    if (desk) url.searchParams.set('role', role);
+    url.searchParams.set('lang', query.get('lang') === 'en' ? 'en' : 'zh-CN');
+    document.querySelector('#dashboard').src = url.href;
+  </script>
+</body>
+</html>
